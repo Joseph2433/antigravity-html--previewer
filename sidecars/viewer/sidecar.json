@@ -1,0 +1,23 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "HTML Live Preview & Editor",
+  "description": "Interactive HTML (.html/.htm) live preview, CodeMirror 6 editor, and split view with relative asset server and auto hot-reload.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "HTML Live Preview & Editor",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "HTML Preview",
+        "hide_floating_composer": true,
+        "file_extensions": [
+          ".html",
+          ".htm"
+        ]
+      }
+    ]
+  }
+}

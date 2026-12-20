@@ -1,0 +1,21 @@
+{
+  "name": "html-preview",
+  "displayName": "HTML Live Preview & Editor",
+  "version": "1.0.0",
+  "description": "Interactive HTML (.html/.htm) renderer with one-click Preview / Code / Split live preview toggle, relative local CSS/JS asset server, auto hot-reload, responsive viewports, and console inspector.",
+  "author": {
+    "name": "Joseph2433",
+    "url": "https://github.com/Joseph2433"
+  },
+  "homepage": "https://github.com/Joseph2433/antigravity-html--previewer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Joseph2433/antigravity-html--previewer.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "预览当前项目中的 HTML 页面",
+    "在侧边栏打开 HTML 实时分屏预览器",
+    "把这段界面写成一个 HTML 文件并打开预览"
+  ]
+}
