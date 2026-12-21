@@ -42,12 +42,25 @@ cp "${REPO_DIR}/sidecars/viewer/sidecar.json" "${REPO_DIR}/sidecars/viewer/main.
 cp -R "${REPO_DIR}/sidecars/viewer/public/." "${STAGE_DIR}/sidecars/viewer/public/"
 cp -R "${REPO_DIR}/skills/html-preview/." "${STAGE_DIR}/skills/html-preview/"
 
-echo "==> [4/4] Atomically installing to ${TARGET_DIR}..."
-BACKUP_DIR="${PLUGINS_ROOT}/.${PLUGIN_NAME}.prev-$$"
-if [ -e "${TARGET_DIR}" ]; then
-  mv "${TARGET_DIR}" "${BACKUP_DIR}"
+echo "==> [4/4] Syncing in-place to ${TARGET_DIR} (preserving active sidecar directory inodes)..."
+mkdir -p "${TARGET_DIR}"
+rsync -a --delete "${STAGE_DIR}/" "${TARGET_DIR}/"
+rm -rf "${STAGE_DIR}"
+
+if command -v lsof >/dev/null 2>&1; then
+  STALE_PIDS="$(lsof -F pn -d cwd 2>/dev/null | awk '
+    /^p/ { pid = substr($0, 2) }
+    /^n/ {
+      dir = substr($0, 2)
+      if (index(dir, "html-preview") > 0 && index(dir, "/sidecars/viewer") > 0) print pid
+    }
+  ' | sort -u)"
+  for spid in ${STALE_PIDS}; do
+    if ps -p "${spid}" -o command= 2>/dev/null | grep -q "main\.mjs"; then
+      kill -TERM "${spid}" 2>/dev/null || true
+      echo "↻ Recycled sidecar worker PID ${spid} (auto-respawning with latest bundle)."
+    fi
+  done
 fi
-mv "${STAGE_DIR}" "${TARGET_DIR}"
-rm -rf "${BACKUP_DIR}"
 
 echo "✔ Installed '${PLUGIN_NAME}' to ${TARGET_DIR} (works in both Antigravity.app & 哈基米.app)!"
